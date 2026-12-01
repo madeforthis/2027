@@ -1,0 +1,70 @@
+/* Wit en warme inkt (#1c1917), die in dark mode omdraaien (volgt het apparaat) */
+:root{color-scheme:light dark;--bg:#fff;--fg:#1c1917;--muted:#999;--line:#ccc;--pad:16px;--text:480px}
+@media (min-width:700px){:root{--pad:30px}}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1917;--fg:#d8d8d8;--muted:#8b8580;--line:#4a4541}.logo{filter:brightness(0) invert(.847)}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100svh;color:var(--fg);font:400 12px/1.35 Arial,Helvetica,sans-serif;padding:0 var(--pad)}
+/* footer staat altijd onderaan, ook als de pagina kort is */
+main{flex:1 0 auto}
+h1,h2,h3,input,button{font:inherit}
+ol,ul{list-style:none}
+img{display:block}
+a{color:inherit;text-decoration:none;text-underline-offset:.18em}
+a:hover,a:focus-visible{text-decoration:underline;text-decoration-thickness:1px}
+:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
+.skip{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip:focus{width:auto;height:auto;clip-path:none;left:8px;top:8px;background:var(--bg);padding:8px;z-index:3}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px 16px;padding-top:24px}
+/* plaats, datum en tijd van de bezoeker */
+.now{margin-left:auto;text-align:right}
+.visitor{font-variant-numeric:tabular-nums}
+.song{color:var(--muted)}
+/* Spotify-speler verschijnt pas na een klik */
+.player{flex-basis:100%;display:flex;justify-content:flex-end}
+.player[hidden]{display:none}
+/* color-scheme:normal voorkomt dat de browser in dark mode een wit vlak achter de ronde hoeken zet */
+.player iframe{width:100%;max-width:300px;height:80px;border:0;border-radius:12px;color-scheme:normal}
+.logo{height:32px;width:auto}
+main{margin-top:72px}
+.hint{margin-bottom:24px;color:var(--muted)}
+summary{display:flex;align-items:center;gap:12px;padding:6px 0;cursor:pointer;list-style:none;background:var(--bg)}
+summary::-webkit-details-marker{display:none}
+.year{color:var(--muted);font-variant-numeric:tabular-nums}
+summary:hover .name,summary:focus-visible .name{text-decoration:underline;text-underline-offset:.18em}
+/* de bovenste ster van het icoon als pijl: dicht wijst hij omlaag, open draait hij om */
+.star{flex:none;margin-left:auto;width:12px;height:12px;fill:currentColor;transition:transform .25s}
+details[open] .star{transform:rotate(180deg)}
+details[open] summary{position:sticky;top:0;z-index:2}
+.body{padding:10px 0 40px}
+/* preview-raster: 4 kolommen, op mobiel 2 */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;max-width:960px}
+.frame{display:block;width:100%;height:auto;aspect-ratio:10/7;border:1px solid var(--line)}
+.frame path{fill:none;stroke:var(--line);stroke-width:1px;vector-effect:non-scaling-stroke}
+@media (max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.text{max-width:var(--text);margin-top:20px}
+.text p+p{margin-top:1em}
+/* 2027: naam in sterren, niet uitklapbaar */
+.row{display:flex;align-items:flex-start;gap:12px;padding:6px 0}
+.code{display:flex;flex-wrap:wrap;gap:0 6px}
+.word{display:inline-flex}
+.ch{display:inline-flex;align-items:center;justify-content:center;width:9px;height:16px}
+.mini{width:8px;height:8px;fill:currentColor}
+h1:not(.skip)+.intro{margin-top:16px}
+h1,.terms{max-width:var(--text)}
+.terms{margin-top:72px}
+.terms h2{overflow-wrap:break-word}
+.terms h3{margin:32px 0 8px}
+.terms p{margin-top:10px}
+/* copyright links, links rechts op dezelfde regel */
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 16px;margin-top:96px;padding-bottom:24px}
+.social{display:flex;margin-left:auto}
+.social li+li::before{content:"/";margin:0 .5em}
+/* blijft rechtsonder in beeld en stopt boven de footer */
+.top{position:sticky;bottom:24px;z-index:2;display:flex;align-items:center;justify-content:flex-end;width:32px;height:32px;margin:24px 0 0 auto}
+a.top:hover,a.top:focus-visible{text-decoration:none}
+/* smalle schermen: ruimte naast de tekst, zodat de pijl er niet overheen valt */
+@media (max-width:600px){.terms{padding-right:28px}}
+.top.away{visibility:hidden}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (prefers-reduced-motion:reduce){.star{transition:none}}
